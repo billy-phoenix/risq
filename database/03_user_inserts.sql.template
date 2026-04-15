@@ -1,0 +1,8 @@
+INSERT INTO
+    users (username, security_key_user_id, security_key_public_id)
+VALUES
+    ('user', 0, 'aaaaaaaaaaaa')
+
+INSERT INTO user_roles (username, role_id)
+VALUES
+    ('user', 1),

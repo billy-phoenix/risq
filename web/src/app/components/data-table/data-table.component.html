@@ -1,0 +1,207 @@
+<section class="flex flex-col h-screen w-screen items-center justify-center">
+    <a href="/" class="absolute left-1/2 top-[2.5%] transform -translate-x-1/2 text-2xl font-bold">RISQ</a>
+    <section class="h-[75vh] flex flex-row items-center">
+        <section class="w-[20vw] flex flex-col justify-center m-auto mt-[0] max-h-[75vh] overflow-y-scroll mr-[16px]">
+            @if (user.role !== 'viewer') {
+            <button class="btn btn-soft btn-accent" onclick="new_data_modal.showModal()">Add Data</button>
+            <section class="divider w-[20vw]"></section>
+            }
+            <section class="mb-[8px]">
+                <button class="btn w-[20vw] mb-[8px]"
+                    [ngClass]="{'btn-outline': dataDisplayed === 'friendly', 'btn-soft': dataDisplayed === 'adversary'}"
+                    (click)="updateDisplayedData('friendly')">Friendly</button>
+                <button class="btn w-[20vw]"
+                    [ngClass]="{'btn-outline': dataDisplayed === 'adversary', 'btn-soft': dataDisplayed === 'friendly'}"
+                    (click)="updateDisplayedData('adversary')">Adversary</button>
+            </section>
+            @if (dataFiltered) {
+            <section role="alert"
+                class="alert alert-warning alert-soft text-xs w-[20vw] flex justify-center items-center">
+                <span>Data can't be sorted when filters are applied.</span>
+            </section>
+            }
+            <section class="divider w-[20vw]"></section>
+            <section>
+                <section class="w-[20vw]">
+                    <input class="range w-[20vw] transform scale-x-[-1]" type="range" min="0" max="1000" step="10"
+                        [(ngModel)]="dataSizeRangeValue" (change)="filterData()" />
+                    <section class="flex justify-between px-2.5 mt-2 text-xs">
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                    </section>
+                    <section class="flex justify-between px-2.5 mt-2 text-xs">
+                        <span>0</span>
+                        <span>250</span>
+                        <span>500</span>
+                        <span>750</span>
+                        <span>1000+</span>
+                    </section>
+                </section>
+            </section>
+            <section class="divider w-[20vw]"></section>
+            @if (dataDisplayed === 'friendly') {
+            <section>
+                <section class="w-[20vw]">
+                    <input class="range w-[20vw] transform scale-x-[-1]" type="range" min="0" max="1" step="0.01"
+                        [(ngModel)]="dataRiskScoreRangeValue" (change)="filterData()" />
+                    <section class="flex justify-between px-2.5 mt-2 text-xs">
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                        <span>|</span>
+                    </section>
+                    <section class="flex justify-between px-2.5 mt-2 text-xs">
+                        <span>0</span>
+                        <span>0.25</span>
+                        <span>0.5</span>
+                        <span>0.75</span>
+                        <span>1</span>
+                    </section>
+                </section>
+            </section>
+            <section class="divider w-[20vw]"></section>
+            }
+            @if (dataFiltered) {
+            <button class="btn btn-soft btn-error" (click)="clearFiltering()">Clear Filtering</button>
+
+            }
+        </section>
+        <section class="flex flex-col w-[50vw] m-auto mt-[0]">
+            <table class="table table-sm table-pin-rows table-pin-cols w-[50vw]">
+                <thead>
+                    <tr>
+                        <th class="text-center">Latitude</th>
+                        <th class="text-center">Longitude</th>
+                        <th class="cursor-pointer text-center" (click)="sortBySize()">
+                            Size
+                            @if (dataPropertySorted === 'size') {
+                            <img src="/assets/icons/data_arrow.svg" alt="Arrow" class="h-[16px] inline-block ml-1"
+                                [ngClass]="{'rotate-180': dataSortedOrder === 'asc'}">
+                            }
+                        </th>
+
+                        @if (dataDisplayed === 'friendly') {
+                        <th class="cursor-pointer text-center" (click)="sortByRisk()">
+                            Risk Score
+                            @if (dataPropertySorted === 'score') {
+                            <img src="/assets/icons/data_arrow.svg" alt="Arrow" class="h-[16px] inline-block ml-1"
+                                [ngClass]="{'rotate-180': dataSortedOrder === 'asc'}">
+                            }
+                        </th>
+                        }
+                        <th>
+                            @if (dataSorted) {
+                            <button class="btn btn-xs m-auto" (click)="resetSorting()">Reset</button>
+                            }
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="max-h-[66vh] overflow-y-scroll">
+                    @if(dataDisplayed === 'friendly' && friendlyDataPaginated.length > 0) {
+                    @for(dataItem of friendlyDataPaginated[currentPageDisplayed - 1]; track dataItem) {
+                    <tr>
+                        <td class="text-center">{{dataItem.latitude}}</td>
+                        <td class="text-center">{{dataItem.longitude}}</td>
+                        <td class="text-center">{{dataItem.manpower}}</td>
+                        <th class="text-center">{{dataItem.score}}</th>
+                        <td><button class="btn btn-sm" onclick="my_modal_1.showModal()"
+                                (click)="checkData(dataItem)">Details</button></td>
+                    </tr>
+                    }
+                    }
+                    @else if(dataDisplayed === 'adversary' && adversaryDataPaginated.length > 0) {
+                    @for(dataItem of adversaryDataPaginated[currentPageDisplayed - 1]; track dataItem) {
+                    <tr>
+                        <td class="text-center">{{dataItem.latitude}}</td>
+                        <td class="text-center">{{dataItem.longitude}}</td>
+                        <th class="text-center">{{dataItem.manpower}}</th>
+                        <td class="items-center"><button class="btn btn-sm" onclick="my_modal_1.showModal()"
+                                (click)="checkData(dataItem)">Details</button></td>
+                    </tr>
+                    }
+                    }
+                </tbody>
+            </table>
+            @if ((dataDisplayed === 'friendly' && friendlyDataPaginated.length > 0) || (dataDisplayed === 'adversary' &&
+            adversaryDataPaginated.length > 0)) {
+            <section class="join pt-[1vh] m-auto">
+                <button class="join-item btn" (click)="showPreviousPage()">«</button>
+                <button class="join-item btn" (click)="currentPageDisplayed = 1">1</button>
+                <button class="join-item btn btn-active">{{currentPageDisplayed}}</button>
+                @if(dataDisplayed === 'friendly') {
+                <button class="join-item btn"
+                    (click)="currentPageDisplayed = friendlyDataPaginated.length">{{friendlyDataPaginated.length}}</button>
+                }
+                @if(dataDisplayed === 'adversary') {
+                <button class="join-item btn"
+                    (click)="currentPageDisplayed = adversaryDataPaginated.length">{{adversaryDataPaginated.length}}</button>
+                }
+                <button class="join-item btn" (click)="showNextPage()">»</button>
+            </section>
+            }
+        </section>
+    </section>
+</section>
+
+<dialog id="my_modal_1" class="modal">
+    <section class="modal-box">
+        <h3 class="text-xl font-bold">Data Details</h3>
+        @if(dataObjModal !== undefined) {
+        <h4 class="text-lg font-bold">Information</h4>
+        @if(dataObjModal.score !== undefined) {
+        <p><span class="font-bold">Risk Score: </span>{{dataObjModal.score}}</p>
+        }
+        <p><span class="font-bold">Size: </span>{{dataObjModal.manpower}}</p>
+        <h4 class="text-lg font-bold">Coordinates</h4>
+        <p><span class="font-bold">Latitude: </span>{{dataObjModal.latitude}}</p>
+        <p><span class="font-bold">Longitude: </span>{{dataObjModal.longitude}}</p>
+        <section class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-soft mr-[8px]">Close</button>
+                @if (user.role !== 'viewer') {
+                <button class="btn btn-error" (click)="deleteData()">Remove Data</button>
+                }
+            </form>
+        </section>
+        }
+    </section>
+</dialog>
+
+<dialog id="new_data_modal" class="modal">
+    <section class="modal-box flex flex-col w-fit-content">
+        <h3 class="text-lg font-bold">New Data</h3>
+        <section class="flex w-full pb-[16px]">
+            <button class="btn w-[49.5%] mr-[0.5%]"
+                [ngClass]="{'btn-outline': this.newDataObj.group === 'friendly', 'btn-soft': this.newDataObj.group === 'adversary'}"
+                (click)="setDataGroup('friendly')">Friendly</button>
+            <button class="btn w-[49.5%] ml-[0.5%]"
+                [ngClass]="{'btn-soft': this.newDataObj.group === 'friendly', 'btn-outline': this.newDataObj.group === 'adversary'}"
+                (click)="setDataGroup('adversary')">Adversary</button>
+        </section>
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend">Latitude</legend>
+            <input type="number" class="input" [(ngModel)]="newDataObj.lat" min="1" />
+            <p class="label">Required</p>
+        </fieldset>
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend">Longitude</legend>
+            <input type="number" class="input" [(ngModel)]="newDataObj.lng" min="1" />
+            <p class="label">Required</p>
+        </fieldset>
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend">Unit Size</legend>
+            <input type="number" class="input" [(ngModel)]="newDataObj.size" min="1" />
+            <p class="label">Required</p>
+        </fieldset>
+        <section class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-soft btn-error mr-[8px]">Close</button>
+                <button class="btn btn-soft" (click)="addData()">Add Data</button>
+            </form>
+        </section>
+    </section>
+</dialog>

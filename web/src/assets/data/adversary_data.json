@@ -1,0 +1,116 @@
+{
+  "type": "FeatureCollection",
+  "name": "Adversary_Data",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 182,
+        "id": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.854627, 51.198193 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 235,
+        "id": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.869172, 51.212480 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 167,
+        "id": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.875937, 51.219022 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 112,
+        "id": "4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.822312, 51.174325 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 413,
+        "id": "5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.808682, 51.204900 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 87,
+        "id": "6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.824506, 51.213980 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 42,
+        "id": "7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.854115, 51.178146 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 249,
+        "id": "8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.838325, 51.205303 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 28,
+        "id": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.863276, 51.190762 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "manpower": 75,
+        "id": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.852026, 51.214653 ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "type": "FeatureCollection",
+  "name": "Friendly_Data",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.15,
+        "manpower": 100,
+        "id": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.870085, 51.230357 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.42,
+        "manpower": 178,
+        "id": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.853702, 51.219983 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.81,
+        "manpower": 621,
+        "id": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.887754, 51.212341 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.33,
+        "manpower": 28,
+        "id": "4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.854391, 51.243597 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.57,
+        "manpower": 71,
+        "id": "5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.830612, 51.238942 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.64,
+        "manpower": 374,
+        "id": "6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.848509, 51.241317 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.29,
+        "manpower": 81,
+        "id": "7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.881463, 51.219649 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.72,
+        "manpower": 712,
+        "id": "8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.875900, 51.244518 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.95,
+        "manpower": 56,
+        "id": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.818920, 51.225419 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "score": 0.51,
+        "manpower": 200,
+        "id": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ -1.880157, 51.229874 ]
+      }
+    }
+  ]
+}

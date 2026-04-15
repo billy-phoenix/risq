@@ -1,0 +1,3 @@
+/build/certs/*
+/build/yubico/keys.txt
+/database/03_user_inserts.sql

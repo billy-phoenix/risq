@@ -1,0 +1,88 @@
+stages:
+  - lint
+  - compile
+  - test
+
+go-lint:
+  stage: lint
+  image: golangci/golangci-lint:latest
+  before_script:
+    - cd server
+  script:
+    - golangci-lint run --timeout 5m
+  allow_failure: true
+
+python-lint:
+  stage: lint
+  image: python:3.12
+  before_script:
+    - cd python
+    - pip install flake8
+  script:
+    - flake8 --max-line-length=105 .
+  allow_failure: true
+
+angular-lint:
+  stage: lint
+  image: node:20
+  before_script:
+    - cd web
+    - npm ci --legacy-peer-deps
+  script:
+    - npx ng lint
+  allow_failure: true
+
+go-compile:
+  stage: compile
+  image: golang:1.25
+  before_script:
+    - cd server
+  script:
+    - go build -o app .
+
+python-compile:
+  stage: compile
+  image: python:3.12
+  before_script:
+    - cd python
+    - pip install -r ../build/ai/reqs.txt
+  script:
+    - python -m py_compile *.py
+
+angular-compile:
+  stage: compile
+  image: node:20
+  before_script:
+    - cd web
+    - npm ci --legacy-peer-deps
+  script:
+    - npx ng build
+
+go-tests:
+  stage: test
+  image: golang:1.25
+  before_script:
+    - cd server
+  script:
+    - go test ./... -v
+
+python-tests:
+  stage: test
+  image: python:3.12
+  before_script:
+    - cd python
+    - pip install -r ../build/ai/reqs.txt
+  script:
+    - python -m unittest discover -s tests -v
+
+angular-tests:
+  stage: test
+  image: node:20
+  before_script:
+    - cd web
+    - npm ci --legacy-peer-deps
+    - apt-get update && apt-get install -y chromium
+    - export CHROME_BIN=$(which chromium)
+    - export CHROMIUM_FLAGS="--no-sandbox"
+  script:
+    - npx ng test --watch=false --browsers=ChromeHeadlessNoSandbox

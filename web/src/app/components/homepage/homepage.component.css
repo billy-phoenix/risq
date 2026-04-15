@@ -1,0 +1,8 @@
+.linkOpacity {
+    opacity: 50%;
+    transition: opacity 0.5s;
+}
+
+.linkOpacity:hover {
+    opacity: 100%;
+}

@@ -1,0 +1,92 @@
+<section class="flex flex-col h-screen w-screen items-center justify-center">
+    <section [ngClass]="{'hidden': !pageLoaded, 'block': pageLoaded}">
+        <a href="/" class="absolute left-1/2 top-[2.5%] transform -translate-x-1/2 text-2xl font-bold text-neutral-950">RISQ</a>
+        <section class="w-[20vw] absolute left-1/2 bottom-[2.5%] transform -translate-x-1/2">
+            <section class="w-[20vw] text-neutral-950">
+                <input class="range w-[20vw] transform scale-x-[-1]" type="range" min="0" max="1" step="0.01"
+                    [(ngModel)]="rangeValue" (change)="filterMapByValue()" />
+                <section class="flex justify-between px-2.5 mt-2 text-xs">
+                    <span>|</span>
+                    <span>|</span>
+                    <span>|</span>
+                    <span>|</span>
+                    <span>|</span>
+                </section>
+                <section class="flex justify-between px-2.5 mt-2 text-xs">
+                    <span>0</span>
+                    <span>0.25</span>
+                    <span>0.5</span>
+                    <span>0.75</span>
+                    <span>1</span>
+                </section>
+            </section>
+        </section>
+        <section class="absolute left-[1%] top-[2.5%] card p-[16px]" [ngClass]="{'bg-neutral-950': theme === 'dark', 'bg-white': theme === 'light'}">
+            <legend class="fieldset-legend p-[0]">Data Displayed</legend>
+            <label class="label pt-[16px]">
+                <input type="checkbox" class="toggle" [(ngModel)]="isFriendlyDataDisplayed"
+                    (change)="isFriendlyDataDisplayed ? addFriendlyDataToMap() : removeFriendlyDataFromMap()" />
+                Friendly Data
+            </label>
+            <label class="label pt-[16px]">
+                <input type="checkbox" class="toggle" [(ngModel)]="isAdversaryDataDisplayed"
+                    (change)="isAdversaryDataDisplayed ? addAdversaryDataToMap() : removeAdversaryDataFromMap()" />
+                Adversary Data
+            </label>
+        </section>
+        <section #dataMap class="map"></section>
+    </section>
+    <span class="loading loading-spinner loading-md" [ngClass]="{'hidden': pageLoaded}"></span>
+</section>
+
+<dialog id="new_data_modal" class="modal">
+    <section class="modal-box flex flex-col w-fit-content">
+        <h3 class="text-lg font-bold">New Data</h3>
+        <section class="flex w-full pb-[16px]">
+            <button class="btn w-[49.5%] mr-[0.5%]"
+                [ngClass]="{'btn-outline': newDataGroup === 'friendly', 'btn-soft': newDataGroup === 'adversary'}"
+                (click)="setDataGroup('friendly')">Friendly</button>
+            <button class="btn w-[49.5%] ml-[0.5%]"
+                [ngClass]="{'btn-soft': newDataGroup === 'friendly', 'btn-outline': newDataGroup === 'adversary'}"
+                (click)="setDataGroup('adversary')">Adversary</button>
+        </section>
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend">Unit Size</legend>
+            <input type="number" class="input" [(ngModel)]="newDataUnitSize" min="1" />
+            <p class="label">Required</p>
+        </fieldset>
+        <section #newDataMap class="newDataMap h-[50vh]"></section>
+        <section class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-soft btn-error mr-[8px]">Close</button>
+                <button class="btn btn-soft" (click)="addDataByMap()">Add Data</button>
+            </form>
+        </section>
+    </section>
+</dialog>
+
+<dialog id="data_point_modal" class="modal">
+    <section class="modal-box flex flex-col w-fit-content">
+        <h3 class="text-lg font-bold">Data Point</h3>
+        <p>Data Category: {{dataPointObj?.category}}</p>
+        @if (dataPointObj?.score) {
+            <fieldset class="fieldset">
+                <legend class="fieldset-legend">Risk Score</legend>
+                <input type="number" class="input" [value]="dataPointObj?.score" disabled />
+            </fieldset>
+        }
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend">Unit Size</legend>
+            <input type="number" class="input" [value]="dataPointObj?.manpower" disabled />
+        </fieldset>
+        <section #dataPointMap class="dataPointMap h-[50vh]"></section>
+        <section class="modal-action">
+            <form method="dialog">
+                <button class="btn btn-soft mr-[8px]">Close</button>
+                @if (user.role === 'editor' || user.role === 'admin') {
+                <button class="btn btn-error" (click)="deletePosition()">Remove Data</button>
+                }
+            </form>
+        </section>
+    </section>
+</dialog>

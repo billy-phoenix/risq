@@ -1,0 +1,9 @@
+@if (loading) {
+<section class="flex flex-col h-screen w-screen items-center justify-center">
+  <span class="loading loading-spinner loading-md"></span>
+</section>
+} @else { @if (user.authenticated) {
+<router-outlet />
+} @else {
+<app-auth></app-auth>
+} }

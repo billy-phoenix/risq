@@ -1,0 +1,82 @@
+<section class="flex flex-col h-screen w-screen items-center justify-center">
+    <section class="flex-col items-center" [ngClass]="{'hidden': !pageLoaded, 'flex': pageLoaded}">
+        <p class="text-4xl font-bold">RISQ</p>
+        <a href="/settings" class="linkOpacity absolute top-[32px] right-[32px] m-0">
+            <img src="/assets/icons/settings.svg" class="h-[32px]" [ngStyle]="{'filter': theme === 'light' ? 'invert(100%)' : 'none'}" alt="Options" />
+        </a>
+        <section class="flex gap-[48px] mt-8">
+            <section class="flex flex-col linkOpacity">
+                <a href="/map">
+                    <section #homepageMap class="rounded-xl h-[50vh] w-[33vw] overflow-hidden homepageMap">
+                    </section>
+                </a>
+                <p class="text-lg mt-4">Data Map</p>
+            </section>
+            <section class="flex flex-col linkOpacity">
+                <a href="/data">
+                    <section class="flex flex-col rounded-xl h-[50vh] w-[33vw] p-[16px] bg-base-200">
+                        <p class="font-bold">Friendly Overview</p>
+                        <section class="stats stats-vertical lg:stats-horizontal shadow">
+                            <section class="stats">
+                                <section class="stat pl-0">
+                                    <section class="stat-title">Friendly Positions Logged</section>
+                                    <section class="stat-value">{{friendlyDataOveriew.numOfEntires}}</section>
+                                    <section class="stat-desc"></section>
+                                </section>
+                            </section>
+                            <section class="stats">
+                                <section class="stat">
+                                    <section class="stat-title">Average Risk Score</section>
+                                    <section class="stat-value">{{friendlyDataOveriew.averageRiskScore}}</section>
+                                    @if (friendlyDataOveriew.averageRiskScore > 0.75) {
+                                    <section class="stat-desc flex flex-row">
+                                        <section aria-label="error" class="status status-error h-fit m-auto"></section>
+                                        <p class="m-auto ml-[4px]">High Risk Score</p>
+                                    </section>
+                                    }
+                                    @else if (friendlyDataOveriew.averageRiskScore > 0.25) {
+                                    <section class="stat-desc flex flex-row">
+                                        <section aria-label="warning" class="status status-warning h-fit m-auto"></section>
+                                        <p class="m-auto ml-[4px]">Moderate Risk Score</p>
+                                    </section>
+                                    }
+                                    @else {
+                                    <section class="stat-desc flex flex-row">
+                                        <section aria-label="success" class="status status-success h-fit m-auto"></section>
+                                        <p class="m-auto ml-[4px]">Low Risk Score</p>
+                                    </section>
+                                    }
+                                </section>
+                            </section>
+                            <section class="stats">
+                                <section class="stat">
+                                    <section class="stat-title">Total Friendlies</section>
+                                    <section class="stat-value">{{friendlyDataOveriew.total}}</section>
+                                    <section class="stat-desc"></section>
+                                </section>
+                            </section>
+                        </section>
+                        <section class="sectionider"></section>
+                        <p class="font-bold">Adversary Overview</p>
+                        <section class="stats stats-vertical lg:stats-horizontal shadow">
+                            <section class="stats">
+                                <section class="stat pl-0">
+                                    <section class="stat-title">Friendly Positions Logged</section>
+                                    <section class="stat-value">{{adversaryDataOverview.numOfEntires}}</section>
+                                </section>
+                            </section>
+                            <section class="stats">
+                                <section class="stat">
+                                    <section class="stat-title">Total Adversaries</section>
+                                    <section class="stat-value">{{adversaryDataOverview.total}}</section>
+                                </section>
+                            </section>
+                        </section>
+                    </section>
+                </a>
+                <p class="text-lg mt-4">Data Tables</p>
+            </section>
+        </section>
+    </section>
+    <span class="loading loading-spinner loading-md" [ngClass]="{'hidden': pageLoaded}"></span>
+</section>

@@ -1,0 +1,39 @@
+<!-- eslint-disable @angular-eslint/template/no-autofocus -->
+<section class="flex flex-col h-screen w-screen items-center justify-center">
+    <p class="absolute left-1/2 top-[2.5%] transform -translate-x-1/2 text-2xl font-bold">RISQ</p>
+    @if (!authenticationInput.username && !authenticationInput.key) {
+    <form class="flex flex-col" (ngSubmit)="usernameEntered()" #loginForm="ngForm">
+        <label class="input">
+            <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </g>
+            </svg>
+            <input type="text" placeholder="Username" [(ngModel)]="user.name" name="username" required autocomplete="off" />
+        </label>
+
+        <button class="btn btn-soft m-auto mt-[8px]" type="submit" [disabled]="!loginForm.valid">Login</button>
+    </form>
+    }
+    @else if(authenticationInput.username && !authenticationInput.key) {
+    <form class="flex flex-col" (ngSubmit)="securityKeyClicked()" #loginForm="ngForm">
+        <p>Enter your Security Key, then authenticate</p>
+        <input type="text" placeholder="Authentication Key" [(ngModel)]="user.key" name="authkey" required autocomplete="off" autofocus class="opacity-0" />
+    </form>
+    }
+    @else {
+        @if (authenticationChecksCompleted) {
+        <section role="alert" class="alert alert-success alert-soft w-fit-content">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Success, your access to RISQ have been validated!</span>
+        </section>
+        }
+        @else {
+        <p>Validating Access</p>
+        }
+    }
+</section>

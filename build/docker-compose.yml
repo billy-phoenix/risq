@@ -1,0 +1,69 @@
+services:
+  server:
+    container_name: risq-server
+    build:
+      context: ../
+      dockerfile: build/server/Dockerfile
+    ports:
+      - "9002:9002"
+    networks:
+      - network
+    depends_on:
+      - database
+  database:
+    container_name: risq-database
+    build:
+      context: ../
+      dockerfile: build/database/Dockerfile
+    ports:
+      - "5432:5432"
+    networks:
+      - network
+    environment:
+      POSTGRES_DB: risq
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password 
+  ui:
+    container_name: risq-ui
+    build:
+      context: ../
+      dockerfile: build/web/Dockerfile
+    ports:
+      - "443:443"
+    networks:
+      - network
+    depends_on:
+      - server
+  yubico:
+    container_name: risq-yubico
+    build:
+      context: ../
+      dockerfile: build/yubico/Dockerfile
+    ports:
+      - "9001:80"
+    networks:
+      - network
+    depends_on:
+      - server
+  ai:
+    container_name: risq-ai
+    build:
+      context: ../
+      dockerfile: build/ai/Dockerfile
+    networks:
+      - network
+    depends_on:
+      - database
+  playwright:
+    container_name: risq-playwright
+    build:
+      context: ../
+      dockerfile: build/playwright/Dockerfile
+    networks:
+      - network
+    depends_on:
+      - ui
+
+networks:
+  network:
+    driver: bridge
